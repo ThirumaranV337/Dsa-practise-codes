@@ -1,0 +1,39 @@
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        """
+        Setting the frequency count 
+        """
+        p=t
+        window_count={}
+        p_count={}
+        for i in set(s):
+            window_count[i]=0
+        for j in p:
+            if j not in p_count:
+                p_count[j]=1
+            else:
+                p_count[j]+=1
+        cur_window=""
+        min_window=""
+        i=0
+        for j in range(len(s)):
+            cur_window+=s[j]
+            window_count[s[j]]+=1
+            while i<=j and self.contains(p_count,window_count):
+                if min_window=="":
+                    min_window=cur_window
+                elif len(cur_window)<len(min_window):
+                    min_window=cur_window
+                window_count[s[i]]-=1
+                i+=1
+                cur_window=cur_window[1:]
+        return min_window
+        
+    def contains(self,p_count,window_count):
+        for i in p_count:
+            if i in window_count:
+                if window_count[i]<p_count[i]:
+                    return False
+            else:
+                return False
+        return True
